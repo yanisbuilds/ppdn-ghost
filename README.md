@@ -64,6 +64,7 @@ In Cloudflare, create a Worker with the code from `worker.js` and give it:
 | `BOT` | `@bot:example.org` |
 | `MODERATOR` | `@you:example.org`, invited to every new room |
 | `SPACE_ID` | the space's ID, starting with `!` |
+| `PREFIX` (optional) | start of every room alias. Default `yw-`. See below. |
 | `TOKEN` (secret) | the bot's token |
 | `GHOST_SECRET` (secret) | a long random string of letters and digits |
 
@@ -80,7 +81,9 @@ In Ghost Admin:
 
 With the default address and no label, it shows as PPDN-Steki with the PPDN logo. With another address and no label, it shows the host name. On your own site, run your own Worker and change the Element address to match.
 
-Publishing a post creates `#yw-<slug>:example.org`. For a post that is already published, save any edit to create its room. Changing a post's slug starts a new room. Delete a message on Matrix to remove it from the site.
+Publishing a post creates `#<PREFIX><slug>:example.org`, `#yw-<slug>:example.org` unless you set `PREFIX`. For a post that is already published, save any edit to create its room. Changing a post's slug starts a new room. Delete a message on Matrix to remove it from the site.
+
+Several Ghost sites on one homeserver: give each site its own Worker with its own `PREFIX`, `GHOST_SECRET` and `SPACE_ID`, and point that site's webhooks and theme setting at its own Worker. Sites that share a Worker, or a prefix, share rooms for any slug they have in common, such as Ghost's default `coming-soon` post, and show each other's comments. Publishing only creates a room: editing a post later does not rename it or change its topic.
 
 Comments are plain text, images, videos (a still that opens in Matrix), polls (results only) and emoji reactions. The newest 500 or so room events are read, votes, reactions and edits included.
 

@@ -10,10 +10,13 @@
 //            BOT          @bot:example.org
 //            MODERATOR    @you:example.org
 //            SPACE_ID     !abc (the space new rooms are added to)
+//            PREFIX       optional, start of every room alias, default "yw-".
+//                         Use a different one for each site that shares a homeserver.
 // Secrets:   TOKEN        access token of the bot
 //            GHOST_SECRET long random string, part of the webhook address and signs avatar links
 
-const PREFIX = "yw-";
+// Room aliases are PREFIX + slug, so two sites with the same slug need different prefixes
+const prefix = (env) => env.PREFIX || "yw-";
 const SLUG = /^[a-z0-9_-]{1,200}$/;
 
 const reply = (body, status = 200, cache = false) => new Response(JSON.stringify(body), {
@@ -25,7 +28,7 @@ const reply = (body, status = 200, cache = false) => new Response(JSON.stringify
     },
 });
 
-const alias = (env, slug) => `#${PREFIX}${slug}:${env.SERVER_NAME}`;
+const alias = (env, slug) => `#${prefix(env)}${slug}:${env.SERVER_NAME}`;
 const enc = encodeURIComponent;
 
 // Calls the homeserver as the bot
@@ -262,7 +265,7 @@ const publish = async (env, post) => {
 
     if (!room.exists) {
         id = (await must(env, "POST", "createRoom", {
-            room_alias_name: `${PREFIX}${slug}`,
+            room_alias_name: `${prefix(env)}${slug}`,
             name: title,
             topic: url,
             preset: "public_chat",
