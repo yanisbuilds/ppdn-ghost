@@ -1,0 +1,11 @@
+<a class="brand" href="{{@site.url}}">
+    {{#if @site.logo}}
+        <img class="brand-logo" src="{{@site.logo}}" alt="{{@site.title}}">
+    {{else}}
+        {{> "mark"}}
+        <span class="brand-text">
+            <span class="brand-name">PPDN</span>
+            <span class="brand-tagline">Personal Private Data Nexus</span>
+        </span>
+    {{/if}}
+</a>

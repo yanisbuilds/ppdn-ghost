@@ -1,0 +1,49 @@
+# Builds the theme zip and attaches it to a GitHub release when a version tag is pushed.
+# Tag as v2.1.0 (or 2.1.0): the zip is always named ppdn.zip, so uploading it to Ghost
+# replaces the "ppdn" theme instead of adding a new one.
+name: Release
+
+on:
+  push:
+    tags: ["v*", "[0-9]*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # The version Ghost shows comes from package.json, so it follows the tag
+      - name: Set version from tag
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          node -e '
+            const fs = require("fs");
+            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+            pkg.version = process.argv[1];
+            fs.writeFileSync("package.json", JSON.stringify(pkg, null, 2) + "\n");
+          ' "$version"
+
+      # Ghost runs the same checker on upload; stop here if it would refuse the theme
+      - name: Check theme with gscan
+        run: npx --yes gscan --fatal .
+
+      - name: Build ppdn.zip
+        run: zip -r ppdn.zip assets partials *.hbs package.json README.md
+
+      - name: Attach to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" ppdn.zip --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" ppdn.zip --title "$GITHUB_REF_NAME" --generate-notes
+          fi

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="{{@site.locale}}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>{{meta_title}}</title>
+    <link rel="preload" href="{{asset "fonts/space-grotesk-latin.woff2"}}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{asset "css/screen.css"}}">
+    {{#is "post, page"}}<script src="{{asset "js/highlight.min.js"}}" defer></script>{{/is}}
+    <script src="{{asset "js/main.js"}}" defer></script>
+    {{ghost_head}}
+    {{#if @custom.background_color}}<style>:root { --bg: {{@custom.background_color}}; }</style>{{/if}}
+</head>
+<body class="{{body_class}}">
+    <a class="skip" href="#main">Skip to content</a>
+
+    <div class="aurora" aria-hidden="true"></div>
+    <div class="progress" aria-hidden="true"></div>
+
+    {{> "header"}}
+
+    <main id="main">
+        {{{body}}}
+    </main>
+
+    {{> "subscribe"}}
+
+    <footer class="site-footer wrap">
+        <div class="pixel-rule" aria-hidden="true"></div>
+        <div class="site-footer-row">
+            <div class="site-footer-credit">
+                <a class="powered-by" href="https://ppdn.eu" title="Powered by PPDN" aria-label="Powered by PPDN" rel="noopener noreferrer">{{> "mark"}}</a>
+                {{#if @custom.copyright_url}}
+                    <a href="{{@custom.copyright_url}}">{{> "copyright"}}</a>
+                {{else}}
+                    <span>{{> "copyright"}}</span>
+                {{/if}}
+            </div>
+            <nav aria-label="Footer">{{navigation type="secondary"}}</nav>
+        </div>
+    </footer>
+
+    <button class="icon-button to-top" type="button" aria-label="Back to top">{{> "icons/up"}}</button>
+
+    {{ghost_foot}}
+</body>
+</html>

@@ -1,0 +1,19 @@
+<header class="site-header">
+    <div class="wrap site-header-row">
+        {{> "brand"}}
+        <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu">{{> "icons/menu"}}</button>
+        <div class="site-menu" id="site-menu">
+            <nav class="site-nav" aria-label="Primary">{{navigation}}</nav>
+            <div class="site-actions">
+                <button class="icon-button" type="button" data-ghost-search aria-label="Search">{{> "icons/search"}}</button>
+                {{#if @site.members_enabled}}
+                    {{#if @member}}
+                        <a class="button button-ghost" href="#/portal/account" data-portal="account">Account</a>
+                    {{else}}
+                        <a class="button" href="#/portal/signin" data-portal="signin">Sign in</a>
+                    {{/if}}
+                {{/if}}
+            </div>
+        </div>
+    </div>
+</header>

@@ -1,0 +1,11 @@
+{{#if @site.members_enabled}}
+    {{#unless @member}}
+        <section class="subscribe wrap" data-reveal>
+            <div>
+                <h2>Get inside the nexus</h2>
+                <p>Sign up to read members-only posts.</p>
+            </div>
+            <a class="button" href="#/portal/signup" data-portal="signup">Subscribe</a>
+        </section>
+    {{/unless}}
+{{/if}}

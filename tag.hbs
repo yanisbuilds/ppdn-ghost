@@ -1,0 +1,14 @@
+{{!< default}}
+<div class="wrap">
+    {{#tag}}
+        <section class="intro">
+            <p class="eyebrow">Tag</p>
+            <h1>{{name}}</h1>
+            {{#if description}}<p class="lede">{{description}}</p>{{/if}}
+            <div class="pixel-rule" aria-hidden="true"></div>
+        </section>
+    {{/tag}}
+    <section class="section">
+        {{> "post-list"}}
+    </section>
+</div>

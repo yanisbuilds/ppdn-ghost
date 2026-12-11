@@ -1,0 +1,4 @@
+{{#if featured}}<span class="badge badge-featured">{{> "icons/star"}}Featured</span>{{/if}}
+{{#has visibility="members"}}<span class="badge badge-locked">{{> "icons/lock"}}Members only</span>{{/has}}
+{{#has visibility="paid"}}<span class="badge badge-locked">{{> "icons/lock"}}Paid members</span>{{/has}}
+{{#has visibility="tiers"}}<span class="badge badge-locked">{{> "icons/lock"}}Paid members</span>{{/has}}

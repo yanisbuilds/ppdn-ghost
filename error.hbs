@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>{{statusCode}} | PPDN</title>
+    <link rel="icon" href="{{asset "images/favicon.svg"}}" type="image/svg+xml">
+    <link rel="stylesheet" href="{{asset "css/screen.css"}}">
+    {{#if @custom.background_color}}<style>:root { --bg: {{@custom.background_color}}; }</style>{{/if}}
+</head>
+<body class="gate">
+    <main class="gate-box">
+        {{> "mark"}}
+        <h1>{{statusCode}}</h1>
+        <p>{{message}}</p>
+        <a class="button" href="{{@site.url}}">Back to start</a>
+    </main>
+</body>
+</html>

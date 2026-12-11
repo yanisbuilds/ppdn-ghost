@@ -1,0 +1,75 @@
+{{!< default}}
+{{#post}}
+<article class="{{post_class}} article">
+    <header class="article-header">
+        <div class="badges">{{> "badges"}}</div>
+        {{#primary_tag}}<a class="eyebrow" href="{{url}}">{{name}}</a>{{/primary_tag}}
+        <h1>{{title}}</h1>
+        {{#if custom_excerpt}}<p class="lede">{{custom_excerpt}}</p>{{/if}}
+        <div class="byline">
+            {{#primary_author}}
+                {{#if profile_image}}<img src="{{img_url profile_image size="s"}}" alt="">{{/if}}
+                <a href="{{url}}">{{name}}</a>
+            {{/primary_author}}
+            <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="D MMM YYYY"}}</time>
+            <span>{{reading_time}}</span>
+            <button class="copy-link" type="button" data-copy-link hidden>Copy link</button>
+        </div>
+    </header>
+
+    {{#if feature_image}}
+        <figure class="article-image">
+            <img src="{{img_url feature_image size="l"}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}">
+            {{#if feature_image_caption}}<figcaption>{{feature_image_caption}}</figcaption>{{/if}}
+        </figure>
+    {{/if}}
+
+    <div class="gh-content">
+        {{content}}
+    </div>
+
+    {{#if comments}}
+        <section class="comments" aria-label="Comments">
+            {{comments title="Comments" mode="dark"}}
+        </section>
+    {{/if}}
+
+    {{!-- Shown to anyone who can read the post: everyone on public posts, members on members-only ones.
+          The Matrix room itself is public either way --}}
+    {{#if access}}
+        {{#if @custom.matrix_comments_proxy}}
+            <section class="comments" aria-labelledby="matrix-comments-title"
+                data-matrix-comments
+                data-proxy="{{@custom.matrix_comments_proxy}}"
+                data-slug="{{slug}}"
+                data-element="{{@custom.matrix_element_url}}"
+                data-label="{{@custom.matrix_element_label}}">
+                <div class="matrix-head">
+                    <h2 class="section-title matrix-title" id="matrix-comments-title">Comments on <span data-brand>Matrix</span></h2>
+                    <a class="button" data-reply target="_blank" rel="noopener noreferrer" hidden>Comment</a>
+                </div>
+                <template data-mark>{{> "mark"}}</template>
+                <p data-status role="status">Loading comments…</p>
+                <ol></ol>
+                <noscript><p>Turn on JavaScript to see comments.</p></noscript>
+            </section>
+            <script src="{{asset "js/matrix-comments.js"}}" defer></script>
+        {{/if}}
+    {{/if}}
+</article>
+
+{{#if primary_tag}}
+    {{#get "posts" filter="primary_tag:{{primary_tag.slug}}+id:-{{id}}" limit="3" include="tags"}}
+        {{#if posts}}
+            <section class="wrap section">
+                <h2 class="section-title">Keep reading</h2>
+                <div class="grid">
+                    {{#foreach posts}}
+                        {{> "post-card"}}
+                    {{/foreach}}
+                </div>
+            </section>
+        {{/if}}
+    {{/get}}
+{{/if}}
+{{/post}}

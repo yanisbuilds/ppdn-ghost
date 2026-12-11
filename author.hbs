@@ -1,0 +1,14 @@
+{{!< default}}
+<div class="wrap">
+    {{#author}}
+        <section class="intro">
+            <p class="eyebrow">Author</p>
+            <h1>{{name}}</h1>
+            {{#if bio}}<p class="lede">{{bio}}</p>{{/if}}
+            <div class="pixel-rule" aria-hidden="true"></div>
+        </section>
+    {{/author}}
+    <section class="section">
+        {{> "post-list"}}
+    </section>
+</div>

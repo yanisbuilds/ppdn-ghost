@@ -1,0 +1,41 @@
+{{!< default}}
+{{#is "home"}}
+    <h1 class="visually-hidden">{{@site.title}}</h1>
+    <div class="backdrop" aria-hidden="true">{{> "mark-hero"}}</div>
+
+    {{#get "posts" filter="featured:true" limit="12" include="tags"}}
+        {{#if posts}}
+            <section class="wrap section">
+                <h2 class="section-title">{{> "icons/star"}}Featured</h2>
+                <div class="carousel" data-carousel>
+                    <button class="icon-button carousel-button is-prev" type="button" aria-label="Previous featured posts" data-step="-1" hidden>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+                    </button>
+                    <div class="grid grid-featured">
+                        {{#foreach posts}}
+                            {{> "post-card"}}
+                        {{/foreach}}
+                    </div>
+                    <button class="icon-button carousel-button is-next" type="button" aria-label="More featured posts" data-step="1" hidden>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </section>
+        {{/if}}
+    {{/get}}
+
+    {{#get "tags" limit="10" include="count.posts" order="count.posts desc" filter="visibility:public"}}
+        {{#if tags}}
+            <nav class="wrap topics" aria-label="Topics" data-reveal>
+                {{#foreach tags}}
+                    <a class="topic" href="{{url}}">{{name}}<span>{{count.posts}}</span></a>
+                {{/foreach}}
+            </nav>
+        {{/if}}
+    {{/get}}
+{{/is}}
+
+<section class="wrap section" id="latest">
+    <h2 class="section-title">Latest</h2>
+    {{> "post-list"}}
+</section>

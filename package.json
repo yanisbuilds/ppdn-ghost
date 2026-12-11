@@ -1,0 +1,26 @@
+{
+  "name": "ppdn",
+  "description": "Ghost theme for PPDN, the Personal Private Data Nexus",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "ghost": ">=5.0.0" },
+  "author": { "name": "PPDN", "email": "ghost@ppdn.eu" },
+  "keywords": ["ghost-theme"],
+  "config": {
+    "posts_per_page": 9,
+    "card_assets": true,
+    "custom": {
+      "background_color": { "type": "color", "default": "#0f2d54" },
+      "copyright_text": { "type": "text" },
+      "copyright_url": { "type": "text" },
+      "matrix_comments_proxy": { "type": "text", "group": "post" },
+      "matrix_element_url": { "type": "text", "default": "https://steki.ppdn.eu", "group": "post" },
+      "matrix_element_label": { "type": "text", "group": "post" }
+    },
+    "image_sizes": {
+      "s": { "width": 400 },
+      "m": { "width": 800 },
+      "l": { "width": 1400 }
+    }
+  }
+}

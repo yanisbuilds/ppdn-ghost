@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="{{@site.locale}}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="robots" content="noindex, nofollow">
+    <title>{{meta_title}}</title>
+    <link rel="stylesheet" href="{{asset "css/screen.css"}}">
+    {{ghost_head}}
+    {{#if @custom.background_color}}<style>:root { --bg: {{@custom.background_color}}; }</style>{{/if}}
+</head>
+<body class="gate {{body_class}}">
+    <main class="gate-box">
+        {{> "mark"}}
+        <h1>PPDN</h1>
+        <p>This nexus is private.</p>
+        <form class="gate-form" method="post" action="">
+            {{input_password placeholder="Password" aria-label="Password"}}
+            <button class="button" type="submit">Enter</button>
+        </form>
+        {{#if error}}<p class="gate-error" role="alert">{{error.message}}</p>{{/if}}
+    </main>
+    {{ghost_foot}}
+</body>
+</html>

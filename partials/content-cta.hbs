@@ -1,0 +1,13 @@
+<aside class="paywall">
+    <span class="paywall-icon">{{> "icons/lock"}}</span>
+    <h2>{{#has visibility="members"}}This post is for members{{else}}This post is for paying members{{/has}}</h2>
+    <p>The rest of it is locked.</p>
+    <div class="paywall-actions">
+        {{#if @member}}
+            <a class="button" href="#/portal/account/plans" data-portal="account/plans">Upgrade to keep reading</a>
+        {{else}}
+            <a class="button" href="#/portal/signup" data-portal="signup">Subscribe to keep reading</a>
+            <a class="button button-ghost" href="#/portal/signin" data-portal="signin">Sign in</a>
+        {{/if}}
+    </div>
+</aside>
